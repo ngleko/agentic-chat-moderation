@@ -1,0 +1,143 @@
+<?xml version="1.0" ?><mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="2_SIZBoyjcp74CkONcyF">
+    <mxGraphModel dx="1768" dy="1108" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#ffffff;strokeColor=#666666;fontSize=11;" value="Message chat&lt;br&gt;(user, channel, texte, timestamp)" vertex="1">
+          <mxGeometry height="50" width="260" x="300" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e8e8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;ingest&lt;/b&gt;&lt;br&gt;validation user/chaîne&lt;br&gt;normalisation Unicode, longueur ≤ 500" vertex="1">
+          <mxGeometry height="60" width="280" x="290" y="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8c9c4;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;input_guard&lt;/b&gt; (étape 3)&lt;br&gt;motifs FR/EN → pas de LLM&lt;br&gt;Gorget → signal faible (humain si sanction)" vertex="1">
+          <mxGeometry height="60" width="280" x="290" y="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e8e8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;collect_context&lt;/b&gt;&lt;br&gt;outils de lecture : règles, historique&lt;br&gt;local / autres chaînes, bans" vertex="1">
+          <mxGeometry height="60" width="280" x="290" y="350" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c6dcf5;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;agent (LLM qwen2.5:7b)&lt;/b&gt;&lt;br&gt;violation ? catégorie ? règles ? gravité ?&lt;br&gt;message dans &amp;lt;untrusted_message&amp;gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="290" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8c9c4;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;tools&lt;/b&gt;&lt;br&gt;allowlist lecture seule&lt;br&gt;auteur du message uniquement" vertex="1">
+          <mxGeometry height="60" width="240" x="699" y="461" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8c9c4;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;validate_output&lt;/b&gt;&lt;br&gt;Pydantic + Guardrails RegexMatch&lt;br&gt;règles existantes, fuite du prompt" vertex="1">
+          <mxGeometry height="60" width="280" x="290" y="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e8e8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;policy (déterministe)&lt;/b&gt;&lt;br&gt;grave → ban ; récidive même type → timeout&lt;br&gt;1re fois → warning ; sinon no_action" vertex="1">
+          <mxGeometry height="70" width="280" x="290" y="660" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fcd9a8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;human_review — interrupt()&lt;/b&gt;&lt;br&gt;approve / reject (+ alternative)&lt;br&gt;réponse invalide → reject" vertex="1">
+          <mxGeometry height="60" width="260" x="60" y="780" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fcd9a8;strokeColor=#666666;fontSize=11;" value="Modérateur humain" vertex="1">
+          <mxGeometry height="40" width="160" x="50" y="880" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e8e8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;execute&lt;/b&gt;&lt;br&gt;seul nœud qui agit (cible = auteur)&lt;br&gt;ban_user exige un jeton d'approbation" vertex="1">
+          <mxGeometry height="60" width="260" x="400" y="880" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8e8e8;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;report&lt;/b&gt;&lt;br&gt;rapport + justification" vertex="1">
+          <mxGeometry height="50" width="200" x="430" y="980" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-14" parent="1" style="shape=component;whiteSpace=wrap;html=1;fillColor=#cfe8cf;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Outils de lecture&lt;/b&gt;&lt;br&gt;get_platform_rules · get_channel_rules&lt;br&gt;search_history · search_ban · search_other_channels" vertex="1">
+          <mxGeometry height="70" width="300" x="640" y="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-15" parent="1" style="shape=component;whiteSpace=wrap;html=1;fillColor=#cfe8cf;strokeColor=#666666;fontSize=11;" value="&lt;b&gt;Actions (code uniquement)&lt;/b&gt;&lt;br&gt;delete_message · warn_user&lt;br&gt;timeout_user · ban_user" vertex="1">
+          <mxGeometry height="60" width="220" x="719" y="840" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-16" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#cfe8cf;strokeColor=#666666;fontSize=11;" value="datas/&lt;br&gt;rules.json&lt;br&gt;sanctions_history.json" vertex="1">
+          <mxGeometry height="70" width="180" x="750" y="1010" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-17" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#f8c9c4;strokeColor=#666666;fontSize=11;" value="Journal d'audit&lt;br&gt;logs/*.jsonl" vertex="1">
+          <mxGeometry height="60" width="160" x="60" y="975" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-18" parent="1" style="text;html=1;align=center;fontSize=11;" value="&lt;b&gt;Légende&lt;/b&gt; — gris : code déterministe | bleu : LLM | rouge : sécurité | orange : humain | vert : données/outils" vertex="1">
+          <mxGeometry height="30" width="880" x="60" y="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-19" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-3" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-20" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-4" value="valide">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-21" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.8;entryY=1;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-13" value="invalide">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="980" y="180"/><mxPoint x="980" y="1100"/><mxPoint x="590" y="1100"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-22" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-5" value="sain">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-23" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#c0392b;fontColor=#c0392b;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" target="YkYStjd6ngzokGqHyJ4H-9" value="motifs d'injection détectés (mode skip)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="186" y="280"/>
+              <mxPoint x="186" y="695"/>
+            </Array>
+            <mxPoint x="236" y="280" as="sourcePoint"/>
+            <mxPoint x="236" y="695" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-24" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-6" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-25" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.3;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-7" value="tool_calls (≤ 2 tours)">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-26" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.7;entryX=1;entryY=0.7;" target="YkYStjd6ngzokGqHyJ4H-6" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-27" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-8" value="réponse JSON">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-28" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-6" value="JSON invalide (1 fois)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="265" y="590"/>
+              <mxPoint x="265" y="485"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-29" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-9" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-30" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;strokeColor=#d35400;fontColor=#d35400;" target="YkYStjd6ngzokGqHyJ4H-10" value="ban, ou sanction sur message suspect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-31" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;entryX=0.4;entryY=0;" target="YkYStjd6ngzokGqHyJ4H-12" value="autres cas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="860"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-32" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="YkYStjd6ngzokGqHyJ4H-12" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-33" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;entryX=0.5;entryY=0;dashed=1;startArrow=classic;" target="YkYStjd6ngzokGqHyJ4H-11" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-34" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;" target="YkYStjd6ngzokGqHyJ4H-13" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-35" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;exitX=0.043;exitY=0.471;exitDx=0;exitDy=0;exitPerimeter=0;" target="YkYStjd6ngzokGqHyJ4H-5" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-36" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-7" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-37" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-15" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-38" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;" target="YkYStjd6ngzokGqHyJ4H-16" value="historique mis à jour (copie mémoire)">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="YkYStjd6ngzokGqHyJ4H-39" edge="1" parent="1" source="YkYStjd6ngzokGqHyJ4H-13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=9;labelBackgroundColor=#ffffff;dashed=1;strokeColor=#999999;" target="YkYStjd6ngzokGqHyJ4H-17" value="toutes les étapes journalisées">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

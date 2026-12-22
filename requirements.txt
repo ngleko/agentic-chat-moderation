@@ -1,12 +1,12 @@
 # LLM et orchestration
-langchain-core==1.9.4
-langgraph==1.3.3
+langchain-core==1.9.5
+langgraph==1.3.5
 langchain-ollama==1.2.0
 langchain-openai==1.8.11
 
 # Validation et configuration
 pydantic==2.14.4
-PyYAML==6.0.4
+PyYAML==6.0.5
 python-dotenv==1.2.4
 
 # Sécurité

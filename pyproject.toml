@@ -1,0 +1,26 @@
+[project]
+name = "agentic-chat-moderation"
+version = "1.0.0"
+description = "Pipeline agentique LangGraph de modération de chat, avec validation humaine des bans et protections contre les injections de prompt."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Léonce Koman" }]
+
+[tool.setuptools]
+packages = ["moderation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["moderation"]
+omit = ["moderation/__main__.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*.ipynb", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]

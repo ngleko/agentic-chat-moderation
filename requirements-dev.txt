@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Tests et qualité
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.8
+
+# Notebook
+ipykernel==7.4.0
+nbconvert==7.18.0
